@@ -1,0 +1,1745 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="دبلومة GIS احترافية شاملة - تعلم ArcGIS Pro والـ Remote Sensing والـ Python من الصفر للاحتراف">
+    <meta name="keywords" content="GIS, ArcGIS Pro, تدريب, دورات, نظم المعلومات الجغرافية, Remote Sensing, Web GIS">
+    <meta name="author" content="GIS Coffee">
+    <meta property="og:title" content="GIS Coffee - دبلومة GIS احترافية معتمدة">
+    <meta property="og:description" content="برنامج تدريب شامل في نظم المعلومات الجغرافية بتدريب عملي 100%">
+    <meta property="og:type" content="website">
+    
+    <!-- Structured Data Schema -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "EducationalOrganization",
+        "name": "GIS Coffee",
+        "description": "منظمة تدريب متخصصة في نظم المعلومات الجغرافية والاستشارات الهندسية",
+        "url": "https://gis-coffee.com",
+        "contactPoint": {
+            "@type": "ContactPoint",
+            "telephone": "+201032527387",
+            "contactType": "Customer Service"
+        }
+    }
+    </script>
+
+    <title>GIS Coffee - دبلومة GIS احترافية معتمدة</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* ===== CSS Variables ===== */
+        :root {
+            --primary-color: #FF7A00;
+            --dark-bg: #0F0F0F;
+            --light-bg: #FFFFFF;
+            --secondary-text: #999999;
+            --border-color: rgba(255, 122, 0, 0.2);
+            --glass-bg: rgba(255, 255, 255, 0.08);
+            --glass-border: rgba(255, 255, 255, 0.15);
+            --whatsapp-green: #25D366;
+        }
+
+        /* ===== Global Styles ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: var(--dark-bg);
+            color: #FFFFFF;
+            line-height: 1.6;
+            overflow-x: hidden;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        body.light-mode {
+            background-color: #F5F5F5;
+            color: #1A1A1A;
+        }
+
+        /* ===== Progress Bar ===== */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary-color) 0%, #FF9500 100%);
+            width: 0%;
+            z-index: 9998;
+            transition: width 0.3s ease;
+        }
+
+        /* ===== Loading Screen ===== */
+        .loading-screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--dark-bg);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9997;
+            animation: fadeOut 0.5s ease-out 2s forwards;
+        }
+
+        .loading-screen.hidden {
+            display: none;
+        }
+
+        .loader {
+            width: 60px;
+            height: 60px;
+            border: 4px solid var(--glass-bg);
+            border-top: 4px solid var(--primary-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                visibility: hidden;
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== Floating WhatsApp Button ===== */
+        .floating-whatsapp {
+            position: fixed;
+            bottom: 2rem;
+            left: 2rem;
+            width: 60px;
+            height: 60px;
+            background: var(--whatsapp-green);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            z-index: 995;
+            box-shadow: 0 4px 20px rgba(37, 211, 102, 0.4);
+            transition: all 0.3s ease;
+            text-decoration: none;
+            animation: slideInLeft 0.6s ease-out 2.5s both;
+        }
+
+        @keyframes slideInLeft {
+            from {
+                transform: translateX(-100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .floating-whatsapp:hover {
+            transform: scale(1.15);
+            box-shadow: 0 8px 30px rgba(37, 211, 102, 0.6);
+        }
+
+        .floating-whatsapp i {
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .whatsapp-tooltip {
+            position: absolute;
+            right: 70px;
+            background: var(--whatsapp-green);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            font-size: 0.9rem;
+            pointer-events: none;
+        }
+
+        .floating-whatsapp:hover .whatsapp-tooltip {
+            opacity: 1;
+        }
+
+        /* ===== Navbar ===== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            background: rgba(15, 15, 15, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-color);
+            padding: 1rem 2rem;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            animation: slideDown 0.5s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+            }
+            to {
+                transform: translateY(0);
+            }
+        }
+
+        .navbar-logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .navbar-menu {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .navbar-menu a {
+            color: #FFFFFF;
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        .navbar-menu a:hover {
+            color: var(--primary-color);
+        }
+
+        .navbar-tools {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--primary-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        .theme-toggle:hover {
+            background: var(--primary-color);
+            color: white;
+            transform: rotate(20deg);
+        }
+
+        .mobile-menu-btn {
+            display: none;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: var(--primary-color);
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.2rem;
+        }
+
+        /* ===== Search Box ===== */
+        .search-box {
+            position: relative;
+            width: 250px;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.7rem 1rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            color: #FFFFFF;
+            font-family: 'Cairo', sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background: rgba(255, 122, 0, 0.1);
+        }
+
+        .search-input::placeholder {
+            color: var(--secondary-text);
+        }
+
+        .search-results {
+            position: absolute;
+            top: 50px;
+            right: 0;
+            left: 0;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 8px;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+            z-index: 1001;
+        }
+
+        .search-results.active {
+            display: block;
+        }
+
+        .search-result-item {
+            padding: 0.8rem 1rem;
+            border-bottom: 1px solid var(--glass-border);
+            cursor: pointer;
+            transition: background 0.2s ease;
+        }
+
+        .search-result-item:hover {
+            background: rgba(255, 122, 0, 0.2);
+        }
+
+        /* ===== Hero Section ===== */
+        .hero {
+            padding: 8rem 2rem 4rem;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(255, 122, 0, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(255, 122, 0, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(255, 122, 0, 0.05) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            text-align: center;
+            z-index: 2;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 8vw, 4.5rem);
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(135deg, #FFFFFF 0%, var(--primary-color) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--secondary-text);
+            margin-bottom: 2rem;
+            line-height: 1.8;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 3rem;
+        }
+
+        /* ===== Buttons ===== */
+        .btn {
+            padding: 0.8rem 2rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Cairo', sans-serif;
+            min-width: 150px;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #FF9500 100%);
+            color: white;
+            box-shadow: 0 10px 30px rgba(255, 122, 0, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(255, 122, 0, 0.4);
+        }
+
+        .btn-whatsapp {
+            background: var(--whatsapp-green);
+            color: white;
+            box-shadow: 0 10px 30px rgba(37, 211, 102, 0.3);
+        }
+
+        .btn-whatsapp:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(37, 211, 102, 0.4);
+        }
+
+        /* ===== Features Section ===== */
+        .features {
+            padding: 5rem 2rem;
+            background: linear-gradient(180deg, rgba(255, 122, 0, 0.02) 0%, transparent 100%);
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 700;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #FFFFFF;
+        }
+
+        body.light-mode .section-title {
+            color: #1A1A1A;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .feature-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 2rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .feature-card:nth-child(1) { animation-delay: 0.1s; }
+        .feature-card:nth-child(2) { animation-delay: 0.2s; }
+        .feature-card:nth-child(3) { animation-delay: 0.3s; }
+        .feature-card:nth-child(4) { animation-delay: 0.4s; }
+        .feature-card:nth-child(5) { animation-delay: 0.5s; }
+        .feature-card:nth-child(6) { animation-delay: 0.6s; }
+        .feature-card:nth-child(7) { animation-delay: 0.7s; }
+        .feature-card:nth-child(8) { animation-delay: 0.8s; }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary-color);
+            background: rgba(255, 122, 0, 0.1);
+            box-shadow: 0 20px 40px rgba(255, 122, 0, 0.1);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #FFFFFF;
+        }
+
+        .feature-card p {
+            color: var(--secondary-text);
+            font-size: 0.95rem;
+        }
+
+        /* ===== Levels Section ===== */
+        .levels {
+            padding: 5rem 2rem;
+        }
+
+        .levels-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .level-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .level-card:nth-child(1) { animation-delay: 0.1s; }
+        .level-card:nth-child(2) { animation-delay: 0.2s; }
+        .level-card:nth-child(3) { animation-delay: 0.3s; }
+        .level-card:nth-child(4) { animation-delay: 0.4s; }
+        .level-card:nth-child(5) { animation-delay: 0.5s; }
+
+        .level-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(255, 122, 0, 0.1);
+        }
+
+        .level-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #FF9500 100%);
+            padding: 2rem;
+            color: white;
+        }
+
+        .level-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .level-body {
+            padding: 2rem;
+        }
+
+        .level-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        .level-info-item {
+            font-size: 0.9rem;
+        }
+
+        .level-info-label {
+            color: var(--secondary-text);
+            display: block;
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+        }
+
+        .level-info-value {
+            color: var(--primary-color);
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .accordion-btn {
+            width: 100%;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Cairo', sans-serif;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .accordion-btn:hover {
+            background: #FF9500;
+            transform: translateX(-3px);
+        }
+
+        .accordion-btn i {
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-btn.active i {
+            transform: rotate(-180deg);
+        }
+
+        .accordion-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94), padding 0.4s ease;
+            padding: 0;
+        }
+
+        .accordion-content.active {
+            max-height: 1200px;
+            padding: 1.5rem 0;
+        }
+
+        .accordion-content ul {
+            list-style: none;
+            padding: 0;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 0.8rem;
+        }
+
+        .accordion-content li {
+            padding: 0.5rem 0;
+            color: var(--secondary-text);
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .accordion-content li::before {
+            content: '✓';
+            color: var(--primary-color);
+            font-weight: bold;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        /* ===== Comparison Section ===== */
+        .comparison {
+            padding: 5rem 2rem;
+            background: linear-gradient(180deg, rgba(255, 122, 0, 0.02) 0%, transparent 100%);
+        }
+
+        .comparison-table {
+            max-width: 1000px;
+            margin: 0 auto;
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            overflow: hidden;
+            backdrop-filter: blur(10px);
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, var(--primary-color) 0%, #FF9500 100%);
+            padding: 1.5rem;
+            text-align: right;
+            font-weight: 700;
+            color: white;
+        }
+
+        .comparison-table td {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--glass-border);
+            text-align: right;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table tr:hover {
+            background: rgba(255, 122, 0, 0.05);
+        }
+
+        /* ===== Why GIS Coffee ===== */
+        .why-section {
+            padding: 5rem 2rem;
+        }
+
+        .counters-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .counter-card {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            padding: 2rem;
+            border-radius: 12px;
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+            animation: fadeInUp 0.6s ease-out backwards;
+        }
+
+        .counter-card:nth-child(1) { animation-delay: 0.1s; }
+        .counter-card:nth-child(2) { animation-delay: 0.2s; }
+        .counter-card:nth-child(3) { animation-delay: 0.3s; }
+        .counter-card:nth-child(4) { animation-delay: 0.4s; }
+
+        .counter-card:hover {
+            border-color: var(--primary-color);
+            transform: translateY(-10px);
+            background: rgba(255, 122, 0, 0.1);
+        }
+
+        .counter-number {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .counter-label {
+            color: var(--secondary-text);
+            font-size: 1.1rem;
+        }
+
+        /* ===== FAQ Section ===== */
+        .faq {
+            padding: 5rem 2rem;
+            background: linear-gradient(180deg, rgba(255, 122, 0, 0.02) 0%, transparent 100%);
+        }
+
+        .faq-container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            margin-bottom: 1rem;
+            border-radius: 8px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .faq-item:hover {
+            border-color: var(--primary-color);
+        }
+
+        .faq-question {
+            padding: 1.5rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--glass-bg);
+            transition: all 0.3s ease;
+        }
+
+        .faq-question:hover {
+            background: rgba(255, 122, 0, 0.05);
+        }
+
+        .faq-question h3 {
+            margin: 0;
+            font-size: 1.1rem;
+            flex: 1;
+        }
+
+        .faq-icon {
+            color: var(--primary-color);
+            transition: transform 0.3s ease;
+        }
+
+        .faq-item.active .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            padding: 0 1.5rem;
+        }
+
+        .faq-item.active .faq-answer {
+            max-height: 300px;
+            padding: 1.5rem;
+        }
+
+        .faq-answer p {
+            color: var(--secondary-text);
+            margin: 0;
+            line-height: 1.8;
+        }
+
+        /* ===== Final CTA ===== */
+        .final-cta {
+            padding: 5rem 2rem;
+            background: linear-gradient(135deg, rgba(255, 122, 0, 0.15) 0%, rgba(255, 122, 0, 0.05) 100%);
+            text-align: center;
+        }
+
+        .final-cta h2 {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .final-cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* ===== Footer ===== */
+        footer {
+            background: rgba(0, 0, 0, 0.5);
+            border-top: 1px solid var(--border-color);
+            padding: 2rem;
+            text-align: center;
+            color: var(--secondary-text);
+        }
+
+        footer p {
+            margin: 0.5rem 0;
+        }
+
+        .footer-whatsapp {
+            margin-top: 1rem;
+        }
+
+        /* ===== Back to Top Button ===== */
+        .back-to-top {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 50px;
+            height: 50px;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            font-size: 1.5rem;
+            z-index: 999;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(255, 122, 0, 0.3);
+        }
+
+        .back-to-top.show {
+            display: flex;
+        }
+
+        .back-to-top:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255, 122, 0, 0.4);
+        }
+
+        /* ===== Light Mode Adjustments ===== */
+        body.light-mode .navbar {
+            background: rgba(245, 245, 245, 0.95);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        body.light-mode .navbar-logo,
+        body.light-mode .navbar-menu a {
+            color: #1A1A1A;
+        }
+
+        body.light-mode .navbar-logo {
+            color: var(--primary-color);
+        }
+
+        body.light-mode .feature-card,
+        body.light-mode .level-card,
+        body.light-mode .counter-card,
+        body.light-mode .faq-item {
+            background: rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+        }
+
+        body.light-mode .level-info-label,
+        body.light-mode .counter-label,
+        body.light-mode .feature-card p,
+        body.light-mode .accordion-content li,
+        body.light-mode .faq-answer p,
+        body.light-mode footer {
+            color: #666;
+        }
+
+        body.light-mode .level-card h3,
+        body.light-mode .feature-card h3 {
+            color: #1A1A1A;
+        }
+
+        /* ===== Responsive Design ===== */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .navbar-menu {
+                display: none;
+            }
+
+            .mobile-menu-btn {
+                display: flex;
+            }
+
+            .search-box {
+                display: none;
+            }
+
+            .navbar-menu.active {
+                display: flex;
+                position: absolute;
+                top: 70px;
+                right: 0;
+                left: 0;
+                background: rgba(15, 15, 15, 0.98);
+                flex-direction: column;
+                gap: 1rem;
+                padding: 2rem;
+                border-bottom: 1px solid var(--border-color);
+            }
+
+            .hero {
+                padding: 6rem 1.5rem 2rem;
+                min-height: 80vh;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+
+            .features-grid,
+            .levels-grid,
+            .counters-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .level-info {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons,
+            .final-cta-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .comparison-table {
+                font-size: 0.9rem;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 1rem;
+            }
+
+            .back-to-top {
+                bottom: 1rem;
+                right: 1rem;
+                width: 45px;
+                height: 45px;
+                font-size: 1.2rem;
+            }
+
+            .floating-whatsapp {
+                width: 55px;
+                height: 55px;
+            }
+        }
+
+        /* ===== Lazy Loading ===== */
+        img[loading="lazy"] {
+            background: var(--glass-bg);
+        }
+
+        /* ===== Accessibility ===== */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation: none !important;
+                transition: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/201032527387" target="_blank" class="floating-whatsapp" title="تواصل معنا عبر واتساب">
+        <div class="whatsapp-tooltip">تواصل معنا عبر واتساب</div>
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <!-- Navbar -->
+    <nav class="navbar">
+        <a href="#home" class="navbar-logo">
+            <i class="fas fa-map"></i> GIS Coffee
+        </a>
+        <div class="search-box">
+            <input type="text" class="search-input" id="searchInput" placeholder="ابحث عن المحتوى...">
+            <div class="search-results" id="searchResults"></div>
+        </div>
+        <ul class="navbar-menu" id="navbarMenu">
+            <li><a href="#features">المميزات</a></li>
+            <li><a href="#levels">المستويات</a></li>
+            <li><a href="#faq">الأسئلة</a></li>
+            <li><a href="https://wa.me/201032527387" target="_blank" class="btn btn-whatsapp">
+                <i class="fab fa-whatsapp"></i> واتساب
+            </a></li>
+        </ul>
+        <div class="navbar-tools">
+            <button class="mobile-menu-btn" id="mobileMenuBtn">
+                <i class="fas fa-bars"></i>
+            </button>
+            <button class="theme-toggle" id="themeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>الدبلومة الاحترافية الشاملة في نظم المعلومات الجغرافية GIS</h1>
+            <p>تعلم ArcGIS Pro و Python و Remote Sensing و Web GIS من الصفر حتى الاحتراف من خلال تدريب عملي 100% مع متابعة مباشرة وشهادة معتمدة من GIS Coffee</p>
+            <div class="hero-buttons">
+                <button class="btn btn-primary" onclick="scrollToSection('contact')">ابدأ الآن</button>
+                <a href="https://wa.me/201032527387" target="_blank" class="btn btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> تواصل واتساب
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="features">
+        <h2 class="section-title">مميزات برنامجنا</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-laptop-code"></i></div>
+                <h3>تدريب عملي 100%</h3>
+                <p>تطبيق فعلي على مشاريع حقيقية وحالات دراسية واقعية من سوق العمل الفعلي</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-video"></i></div>
+                <h3>محاضرات مسجلة</h3>
+                <p>متاح الدراسة في أي وقت يناسبك مع إمكانية إعادة المراجعة عدة مرات</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-comments"></i></div>
+                <h3>متابعة والرد على الأسئلة</h3>
+                <p>دعم مباشر والرد السريع على جميع الأسئلة والاستفسارات بشكل يومي</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-certificate"></i></div>
+                <h3>شهادة معتمدة</h3>
+                <p>شهادة إتمام معتمدة من GIS Coffee للاستشارات والتدريب الهندسي</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-project-diagram"></i></div>
+                <h3>مشاريع تطبيقية</h3>
+                <p>تطبيق عملي مباشر على مشاريع هندسية حقيقية وحالات حية</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-headset"></i></div>
+                <h3>دعم فني</h3>
+                <p>دعم فني متواصل وأثناء فترة الدراسة مع فريق محترف</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+                <h3>محتوى حديث</h3>
+                <p>محتوى مطابق تماماً لأحدث متطلبات سوق العمل والتطورات</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon"><i class="fas fa-graduation-cap"></i></div>
+                <h3>من الصفر للاحتراف</h3>
+                <p>برنامج شامل متكامل يغطي جميع المستويات بشكل متدرج</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Levels Section -->
+    <section class="levels" id="levels">
+        <h2 class="section-title">مستويات الدبلومة الخمسة</h2>
+        <div class="levels-grid">
+            <!-- Level 1 -->
+            <div class="level-card">
+                <div class="level-header">
+                    <div class="level-title"><i class="fas fa-book"></i> ArcGIS Pro Fundamentals</div>
+                </div>
+                <div class="level-body">
+                    <div class="level-info">
+                        <div class="level-info-item">
+                            <span class="level-info-label">المدة:</span>
+                            <span class="level-info-value">شهر واحد</span>
+                        </div>
+                        <div class="level-info-item">
+                            <span class="level-info-label">السعر:</span>
+                            <span class="level-info-value">1,500 جنيه</span>
+                        </div>
+                    </div>
+                    <p style="color: var(--secondary-text); margin-bottom: 1rem; font-size: 0.9rem;">
+                        <strong>نظام الدراسة:</strong> محاضرات مسجلة + متابعة والرد على جميع الأسئلة والاستفسارات
+                    </p>
+                    <p style="color: var(--secondary-text); margin-bottom: 1rem; font-size: 0.9rem;">
+                        <strong>الشهادة:</strong> شهادة إتمام معتمدة من شركة GIS Coffee للاستشارات والتدريب الهندسي
+                    </p>
+                    <button class="accordion-btn" onclick="toggleAccordion(this)">
+                        عرض المحتوى الكامل
+                        <i class="fas fa-chevron-up"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <ul>
+                            <li>مقدمة عن GIS والطبقات الجغرافية</li>
+                            <li>واجهة ArcGIS Pro وأدواتها الأساسية</li>
+                            <li>إنشاء وإدارة المشاريع</li>
+                            <li>نظم الإحداثيات والإسقاطات</li>
+                            <li>ArcGIS Online و Living Atlas</li>
+                            <li>File Geodatabase وإدارة البيانات</li>
+                            <li>Feature Classes والفئات الجغرافية</li>
+                            <li>الجداول والحقول وأنواع البيانات</li>
+                            <li>Attribute Rules والقواعد</li>
+                            <li>Georeferencing وجيورفرنسة الصور</li>
+                            <li>SAS Planet و Google Earth</li>
+                            <li>CAD و Civil 3D</li>
+                            <li>KML/KMZ والصيغ الجغرافية</li>
+                            <li>Excel to GIS واستيراد البيانات</li>
+                            <li>Topology والتحقق من الصحة</li>
+                            <li>Error Inspector والأخطاء</li>
+                            <li>Schema و Field Mapping</li>
+                            <li>Symbology والرموزية المتقدمة</li>
+                            <li>Layout وتنسيق الخرائط</li>
+                            <li>التحليلات المكانية الأساسية</li>
+                            <li>إخراج الخرائط والطباعة</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Level 2 -->
+            <div class="level-card">
+                <div class="level-header">
+                    <div class="level-title"><i class="fas fa-network-wired"></i> Infrastructure Networks</div>
+                </div>
+                <div class="level-body">
+                    <div class="level-info">
+                        <div class="level-info-item">
+                            <span class="level-info-label">المدة:</span>
+                            <span class="level-info-value">شهر واحد</span>
+                        </div>
+                        <div class="level-info-item">
+                            <span class="level-info-label">السعر:</span>
+                            <span class="level-info-value">3,000 جنيه</span>
+                        </div>
+                    </div>
+                    <p style="color: var(--secondary-text); margin-bottom: 1rem; font-size: 0.9rem;">
+                        <strong>نظام الدراسة:</strong> محاضرات مسجلة + متابعة والرد على جميع الأسئلة والاستفسارات
+                    </p>
+                    <p style="color: var(--secondary-text); margin-bottom: 1rem; font-size: 0.9rem;">
+                        <strong>الشهادة:</strong> شهادة إتمام معتمدة من شركة GIS Coffee للاستشارات والتدريب الهندسي
+                    </p>
+                    <button class="accordion-btn" onclick="toggleAccordion(this)">
+                        عرض المحتوى الكامل
+                        <i class="fas fa-chevron-up"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <ul>
+                            <li>Utility Network والشبكات البنية التحتية</li>
+                            <li>Geometric Network والشبكات الهندسية</li>
+                            <li>شبكات المياه والكهرباء والغاز</li>
+                            <li>Domains و Subtypes والمجالات الفرعية</li>
+                            <li>Connectivity Rules وقواعد الاتصال</li>
+                            <li>Trace Network والشبكات المتتبعة</li>
+                            <li>Connectivity Manager ومدير الاتصال</li>
+                            <li>Python داخل ArcGIS Pro</li>
+                            <li>ArcPy والمكتبة البرمجية</li>
+                            <li>ArcGIS Notebooks والدفاتر التفاعلية</li>
+                            <li>Python Tasks والمهام البرمجية</li>
+                            <li>تصميم شبكة الطرق الشاملة</li>
+                            <li>Topology والفحوصات الطوبولوجية</li>
+                            <li>Network Dataset وإنشاء شبكات البيانات</li>
+                            <li>Cost Attributes وخصائص التكلفة</li>
+                            <li>Closest Facility وتحليل المرافق الأقرب</li>
+                            <li>Service Area وتحليل منطقة الخدمة</li>
+                            <li>Route Analysis وتحليل المسارات</li>
+                            <li>Location Allocation والتوزيع المكاني</li>
+                            <li>OD Cost Matrix ومصفوفة التكلفة</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Level 3 -->
+            <div class="level-card">
+                <div class="level-header">
+                    <div class="level-title"><i class="fas fa-chart-bar"></i> Advanced Spatial Analysis</div>
+                </div>
+                <div class="level-body">
+                    <div class="level-info">
+                        <div class="level-info-item">
+                            <span class="level-info-label">المدة:</span>
+                            <span class="level-info-value">شهر واحد</span>
+                        </div>
+                        <div class="level-info-item">
+                            <span class="level-info-label">السعر:</span>
+                            <span class="level-info-value">1,500 جنيه</span>
+                        </div>
+                    </div>
+                    <p style="color: var(--secondary-text); margin-bottom: 1rem; font-size: 0.9rem;">
+                        <strong>نظام الدراسة:</strong> محاضرات مسجلة + متابعة والرد على جميع الأسئلة والاستفسارات
+                    </p>
+                    <p style="color: var(--secondary-text); margin-bottom: 1rem; font-size: 0.9rem;">
+                        <strong>الشهادة:</strong> شهادة إتمام معتمدة من شركة GIS Coffee للاستشارات والتدريب الهندسي
+                    </p>
+                    <button class="accordion-btn" onclick="toggleAccordion(this)">
+                        عرض المحتوى الكامل
+                        <i class="fas fa-chevron-up"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <ul>
+                            <li>GeoAI والذكاء الاصطناعي الجغرافي</li>
+                            <li>التحليل الطبوغرافي والتضاريس</li>
+                            <li>Digital Elevation Model (DEM) وفصل الارتفاعات</li>
+                            <li>Slope وحساب الانحدار</li>
+                            <li>Aspect واتجاه الانحدار</li>
+                            <li>Hillshade والظلال التضاريسية</li>
+                            <li>Viewshed وتحليل المنظر الطبيعي</li>
+                            <li>التحليل الهيدرولوجي والمائي</li>
+                            <li>Watershed Analysis وتحليل أحواض المياه</li>
+                            <li>Kriging والاستيفاء الجيوإحصائي</li>
+                            <li>IDW والاستيفاء بالمسافة العكسية</li>
+                            <li>Suitability Analysis وتحليل الملاءمة</li>
+                            <li>Multi-Criteria Decision Analysis (MCDA)</li>
+                            <li>Optimal Path Analysis وتحليل المسار الأمثل</li>
+                            <li>Accessibility Analysis وتحليل إمكانية الوصول</li>
+                            <li>التحليل التجاري والسوقي</li>
+                            <li>التحليل العسكري والأمني</li>
+                            <li>Solar Radiation وتحليل الإشعاع الشمسي</li>
+                            <li>ModelBuilder والبناء الهندسي للنماذج</li>
+                            <li>Python Automation وأتمتة العمليات</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Level 4 -->
+            <div class="level-card">
+                <div class="level-header">
+                    <div class="level-title"><i class="fas fa-satellite"></i> Remote Sensing & Satellite</div>
+                </div>
+                <div class="level-body">
+                    <div class="level-info">
+                        <div class="level-info-item">
+                            <span class="level-info-label">المدة:</span>
+                            <span class="level-info-value">شهر واحد</span>
+                        </div>
+                        <div class="level-info-item">
+                            <span class="level-info-label">السعر:</span>
+                            <span class="level-info-value">1,500 جنيه</span>
+                        </div>
+                    </div>
+                    <p style="color: var(--secondary-text); margin-bottom: 1rem; font-size: 0.9rem;">
+                        <strong>نظام الدراسة:</strong> محاضرات مسجلة + متابعة والرد على جميع الأسئلة والاستفسارات
+                    </p>
+                    <p style="color: var(--secondary-text); margin-bottom: 1rem; font-size: 0.9rem;">
+                        <strong>الشهادة:</strong> شهادة إتمام معتمدة من شركة GIS Coffee للاستشارات والتدريب الهندسي
+                    </p>
+                    <button class="accordion-btn" onclick="toggleAccordion(this)">
+                        عرض المحتوى الكامل
+                        <i class="fas fa-chevron-up"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <ul>
+                            <li>Google Earth Engine والمحرك الجغرافي</li>
+                            <li>Sentinel-2 الأقمار الصناعية الأوروبية</li>
+                            <li>Landsat البيانات والصور الفضائية</li>
+                            <li>Digital Elevation Model (DEM) من الأقمار</li>
+                            <li>NDVI والمؤشر النباتي</li>
+                            <li>NDWI ومؤشر الماء</li>
+                            <li>NDBI ومؤشر المناطق المبنية</li>
+                            <li>Time Series Analysis وتحليل السلاسل الزمنية</li>
+                            <li>Supervised Classification والتصنيف الموجه</li>
+                            <li>Unsupervised Classification والتصنيف غير الموجه</li>
+                            <li>Accuracy Assessment وتقييم الدقة</li>
+                            <li>Change Detection وكشف التغيرات</li>
+                            <li>GeoAI و Machine Learning التعلم الآلي</li>
+                            <li>Python للمعالجة والبرمجة</li>
+                            <li>ModelBuilder Automation وأتمتة النماذج</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Level 5 -->
+            <div class="level-card">
+                <div class="level-header">
+                    <div class="level-title"><i class="fas fa-globe"></i> Web GIS Applications</div>
+                </div>
+                <div class="level-body">
+                    <div class="level-info">
+                        <div class="level-info-item">
+                            <span class="level-info-label">المدة:</span>
+                            <span class="level-info-value">شهر واحد</span>
+                        </div>
+                        <div class="level-info-item">
+                            <span class="level-info-label">السعر:</span>
+                            <span class="level-info-value">1,200 جنيه</span>
+                        </div>
+                    </div>
+                    <p style="color: var(--secondary-text); margin-bottom: 1rem; font-size: 0.9rem;">
+                        <strong>نظام الدراسة:</strong> محاضرات مسجلة + متابعة والرد على جميع الأسئلة والاستفسارات
+                    </p>
+                    <p style="color: var(--secondary-text); margin-bottom: 1rem; font-size: 0.9rem;">
+                        <strong>الشهادة:</strong> شهادة إتمام معتمدة من شركة GIS Coffee للاستشارات والتدريب الهندسي
+                    </p>
+                    <button class="accordion-btn" onclick="toggleAccordion(this)">
+                        عرض المحتوى الكامل
+                        <i class="fas fa-chevron-up"></i>
+                    </button>
+                    <div class="accordion-content">
+                        <ul>
+                            <li>Publishing from ArcGIS Pro والنشر</li>
+                            <li>Feature Layers وطبقات المعالم</li>
+                            <li>Tile Layers وطبقات المربعات</li>
+                            <li>Scene Layers وطبقات المشاهد ثلاثية الأبعاد</li>
+                            <li>Web Maps والخرائط الويب</li>
+                            <li>Interactive Popups والنوافذ المنبثقة التفاعلية</li>
+                            <li>Advanced Symbology والرموزية المتقدمة</li>
+                            <li>No-Code Apps التطبيقات بدون أكواد</li>
+                            <li>Story Maps وخرائط القصص</li>
+                            <li>Web Dashboards لوحات المعلومات</li>
+                            <li>Survey123 تطبيقات الاستبيانات</li>
+                            <li>ArcGIS Online Management إدارة الحساب</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Comparison Section -->
+    <section class="comparison">
+        <h2 class="section-title">مقارنة سريعة بين المستويات</h2>
+        <table class="comparison-table">
+            <thead>
+                <tr>
+                    <th>المستوى</th>
+                    <th>المدة</th>
+                    <th>السعر</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>ArcGIS Pro Fundamentals</td>
+                    <td>شهر واحد</td>
+                    <td>1,500 جنيه</td>
+                </tr>
+                <tr>
+                    <td>Infrastructure Networks</td>
+                    <td>شهر واحد</td>
+                    <td>3,000 جنيه</td>
+                </tr>
+                <tr>
+                    <td>Advanced Spatial Analysis</td>
+                    <td>شهر واحد</td>
+                    <td>1,500 جنيه</td>
+                </tr>
+                <tr>
+                    <td>Remote Sensing & Satellite</td>
+                    <td>شهر واحد</td>
+                    <td>1,500 جنيه</td>
+                </tr>
+                <tr>
+                    <td>Web GIS Applications</td>
+                    <td>شهر واحد</td>
+                    <td>1,200 جنيه</td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- Why GIS Coffee -->
+    <section class="why-section" id="why">
+        <h2 class="section-title">لماذا تختار GIS Coffee</h2>
+        <div class="counters-grid">
+            <div class="counter-card">
+                <div class="counter-number" data-target="500">0</div>
+                <div class="counter-label">متدرب راضي</div>
+            </div>
+            <div class="counter-card">
+                <div class="counter-number" data-target="100">0</div>
+                <div class="counter-label">مشروع عملي</div>
+            </div>
+            <div class="counter-card">
+                <div class="counter-number" data-target="5">0</div>
+                <div class="counter-label">مستويات متقدمة</div>
+            </div>
+            <div class="counter-card">
+                <div class="counter-number" data-target="100">0</div>
+                <div class="counter-label">% تدريب عملي</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="faq" id="faq">
+        <h2 class="section-title">الأسئلة الشائعة</h2>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>هل التدريب مناسب للمبتدئين؟</h3>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>نعم بالتأكيد! برنامجنا مصمم خصيصاً للمبتدئين الذين لا يملكون خبرة سابقة في GIS. يبدأ من الصفر تماماً ويصل إلى مستوى الاحتراف بشكل تدريجي ومنظم جداً. جميع المحاضرات تشرح كل مفهوم بشكل مفصل ويسير.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>هل الدراسة مسجلة بجودة عالية؟</h3>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>نعم، جميع المحاضرات مسجلة بجودة عالية جداً وتستطيع الدراسة في أي وقت يناسبك تماماً. يمكنك إعادة مراجعة المحاضرات عدة مرات حسب احتياجك والتعلم بالسرعة التي تناسبك.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>هل توجد متابعة ودعم أثناء الدراسة؟</h3>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>نعم، لديك دعم مباشر من المدرسين والرد السريع على جميع الأسئلة والاستفسارات بشكل يومي. يمكنك التواصل معنا في أي وقت للحصول على المساعدة والإجابة على استفساراتك.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>ماذا أحصل في نهاية كل مستوى؟</h3>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>بعد إكمال كل مستوى تحصل على شهادة إتمام معتمدة من GIS Coffee للاستشارات والتدريب الهندسي، وتستطيع عرضها في سيرتك الذاتية والتقديم للوظائف بها.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>كم نسبة المحتوى العملي والنظري؟</h3>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>100% من البرنامج عملي تطبيقي. تتعلم من خلال مشاريع حقيقية وحالات دراسية واقعية من سوق العمل الفعلي. لا توجد أي نظريات مملة بدون تطبيق.</p>
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>هل يمكن الدراسة من الهاتف الذكي؟</h3>
+                    <i class="fas fa-chevron-down faq-icon"></i>
+                </div>
+                <div class="faq-answer">
+                    <p>يمكنك مشاهدة المحاضرات من الهاتف بسهولة، لكن للتطبيق العملي على ArcGIS Pro نوصي باستخدام حاسوب قوي. بعض الأجزاء العملية تحتاج موارد حاسوب كبيرة.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Final CTA -->
+    <section class="final-cta" id="contact">
+        <h2>ابدأ رحلتك نحو الاحتراف في GIS الآن</h2>
+        <p style="color: var(--secondary-text); margin-bottom: 2rem; font-size: 1.1rem;">
+            انضم إلى مئات المتدربين الناجحين والحصول على شهادات معتمدة تفتح لك أفاق وظيفية واسعة
+        </p>
+        <div class="final-cta-buttons">
+            <button class="btn btn-primary" onclick="handleSubscribe()">اشترك الآن</button>
+            <a href="https://wa.me/201032527387" target="_blank" class="btn btn-whatsapp">
+                <i class="fab fa-whatsapp"></i> تواصل واتساب
+            </a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p><strong>GIS Coffee</strong> للاستشارات والتدريب الهندسي</p>
+        <p>متخصصون في تطوير مهارات نظم المعلومات الجغرافية والتحليل المكاني</p>
+        <p>حقوق النشر © 2026 - جميع الحقوق محفوظة</p>
+        <div class="footer-whatsapp">
+            <a href="https://wa.me/201032527387" target="_blank" class="btn btn-whatsapp" style="margin-top: 1rem;">
+                <i class="fab fa-whatsapp"></i> تواصل معنا عبر واتساب
+            </a>
+        </div>
+    </footer>
+
+    <!-- Back to Top Button -->
+    <button class="back-to-top" id="backToTop" onclick="backToTop()">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <script>
+        // ===== Progress Bar =====
+        window.addEventListener('scroll', () => {
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (window.scrollY / scrollHeight) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // ===== Loading Screen =====
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                document.getElementById('loadingScreen').classList.add('hidden');
+            }, 2000);
+        });
+
+        // ===== Mobile Menu Toggle =====
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const navbarMenu = document.getElementById('navbarMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            navbarMenu.classList.toggle('active');
+        });
+
+        navbarMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                navbarMenu.classList.remove('active');
+            });
+        });
+
+        // ===== Theme Toggle =====
+        const themeToggle = document.getElementById('themeToggle');
+        const savedTheme = localStorage.getItem('theme') || 'dark';
+
+        if (savedTheme === 'light') {
+            document.body.classList.add('light-mode');
+            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
+        }
+
+        themeToggle.addEventListener('click', () => {
+            document.body.classList.toggle('light-mode');
+            const isLight = document.body.classList.contains('light-mode');
+            themeToggle.innerHTML = isLight ? '<i class="fas fa-sun"></i>' : '<i class="fas fa-moon"></i>';
+            localStorage.setItem('theme', isLight ? 'light' : 'dark');
+        });
+
+        // ===== Accordion Toggle =====
+        function toggleAccordion(button) {
+            const content = button.nextElementSibling;
+            content.classList.toggle('active');
+            button.classList.toggle('active');
+        }
+
+        // ===== FAQ Toggle =====
+        document.querySelectorAll('.faq-question').forEach(question => {
+            question.addEventListener('click', () => {
+                const faqItem = question.parentElement;
+                faqItem.classList.toggle('active');
+            });
+        });
+
+        // ===== Animated Counters =====
+        function animateCounters() {
+            const counters = document.querySelectorAll('.counter-number');
+            
+            counters.forEach(counter => {
+                const target = parseInt(counter.getAttribute('data-target'));
+                const increment = target / 50;
+                let current = 0;
+
+                const updateCounter = () => {
+                    current += increment;
+                    if (current < target) {
+                        counter.textContent = Math.floor(current);
+                        requestAnimationFrame(updateCounter);
+                    } else {
+                        counter.textContent = target;
+                    }
+                };
+
+                updateCounter();
+            });
+        }
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && entry.target.classList.contains('why-section')) {
+                    animateCounters();
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.5 });
+
+        const whySection = document.querySelector('.why-section');
+        if (whySection) {
+            observer.observe(whySection);
+        }
+
+        // ===== Search Functionality =====
+        const searchInput = document.getElementById('searchInput');
+        const searchResults = document.getElementById('searchResults');
+
+        const searchData = [
+            { title: 'ArcGIS Pro Fundamentals', section: 'المستوى الأول' },
+            { title: 'Infrastructure Networks', section: 'المستوى الثاني' },
+            { title: 'Advanced Spatial Analysis', section: 'المستوى الثالث' },
+            { title: 'Remote Sensing', section: 'المستوى الرابع' },
+            { title: 'Web GIS Applications', section: 'المستوى الخامس' },
+            { title: 'تدريب عملي', section: 'المميزات' },
+            { title: 'شهادة معتمدة', section: 'المميزات' },
+            { title: 'متابعة والرد', section: 'المميزات' },
+            { title: 'Python', section: 'المستويات' },
+            { title: 'ArcGIS Online', section: 'المستوى الأول' }
+        ];
+
+        searchInput.addEventListener('input', (e) => {
+            const query = e.target.value.toLowerCase();
+            
+            if (query.length === 0) {
+                searchResults.classList.remove('active');
+                return;
+            }
+
+            const results = searchData.filter(item =>
+                item.title.toLowerCase().includes(query) ||
+                item.section.toLowerCase().includes(query)
+            );
+
+            if (results.length > 0) {
+                searchResults.innerHTML = results.map(result =>
+                    `<div class="search-result-item" onclick="scrollToSection('levels'); searchInput.value = '';">
+                        <strong>${result.title}</strong><br>
+                        <small style="color: var(--secondary-text);">${result.section}</small>
+                    </div>`
+                ).join('');
+                searchResults.classList.add('active');
+            } else {
+                searchResults.innerHTML = '<div class="search-result-item">لم يتم العثور على نتائج</div>';
+                searchResults.classList.add('active');
+            }
+        });
+
+        document.addEventListener('click', (e) => {
+            if (e.target !== searchInput && !searchInput.contains(e.target)) {
+                searchResults.classList.remove('active');
+            }
+        });
+
+        // ===== Smooth Scroll =====
+        function scrollToSection(sectionId) {
+            const section = document.getElementById(sectionId);
+            if (section) {
+                section.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        // ===== Back to Top Button =====
+        const backToTopBtn = document.getElementById('backToTop');
+
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.add('show');
+            } else {
+                backToTopBtn.classList.remove('show');
+            }
+        });
+
+        function backToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // ===== Subscribe Handler =====
+        function handleSubscribe() {
+            window.open('https://wa.me/201032527387?text=مرحباً، أريد الاشتراك في دبلومة GIS', '_blank');
+        }
+
+        // ===== Lazy Loading =====
+        if ('IntersectionObserver' in window) {
+            const lazyImages = document.querySelectorAll('img[loading="lazy"]');
+            const imageObserver = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.src = entry.target.dataset.src;
+                        observer.unobserve(entry.target);
+                    }
+                });
+            });
+            lazyImages.forEach(img => imageObserver.observe(img));
+        }
+    </script>
+</body>
+</html>
